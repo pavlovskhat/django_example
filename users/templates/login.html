@@ -1,0 +1,28 @@
+<h1>Login as User</h1>
+
+<form action="{% url 'users:user_login' %}" method="post">
+    {% csrf_token %}
+    <label>Username
+        <input type="text" name="username" placeholder="User" required>
+    </label>
+    <br/><br/>
+    <label>Password
+        <input type="password" name="password" required>
+    </label>
+    <br/><br/>
+    <input type="submit" value="Login"/>
+</form>
+
+{% load static %}
+
+
+<div class="container">
+    <h1>Login Account</h1>
+    <form id="userRegisterForm" method="post" autocomplete="off">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br><input type="submit" value="Submit">
+    </form>
+    <h3>New user?</h3>
+    <form action="{% url 'users:user_register' %}"><input type="submit" value="Register Account"></form>
+</div>
